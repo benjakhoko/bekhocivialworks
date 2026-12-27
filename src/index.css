@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal;
+  }
+
+  ::selection {
+    @apply bg-brand-500 text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.500');
+    outline-offset: 3px;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-orange-cta px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-charcoal shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:bg-brand-100 active:translate-y-0;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white/10 active:translate-y-0;
+  }
+
+  .text-gradient-orange {
+    @apply bg-orange-gradient bg-clip-text text-transparent;
+  }
+
+  .text-gradient-ember {
+    @apply bg-orange-ember bg-clip-text text-transparent;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/35 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  }
+
+  .field-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+  }
+
+  .nav-link {
+    @apply relative inline-flex items-center gap-1 text-[13px] font-semibold tracking-wide text-white/80 transition-colors duration-200 hover:text-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
